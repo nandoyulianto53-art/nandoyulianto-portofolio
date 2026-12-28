@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portofolio Saya</title>
+    <link rel="stylesheet" href="css/1-dasar.css" />
+    <link rel="stylesheet" href="css/2-animasi.css" />
+    <link rel="stylesheet" href="css/3-home.css" />
+    <link rel="stylesheet" href="css/4-about.css" />
+    <link rel="stylesheet" href="css/5-portofolio.css" />
+    <link rel="stylesheet" href="css/6-kontak.css" />
+    <link rel="stylesheet" href="css/7-hp.css" />
+    <link rel="stylesheet" href="css/8-efek.css" />
+    <link rel="stylesheet" href="css/9-tambahan.css" />
+  </head>
+  <body>
+    <nav>
+      <span id="pil"></span> <a href="#home">Home</a><a href="#about">About</a
+      ><a href="#portofolio">Portfolio</a><a href="#contact">Contact</a>
+    </nav>
+
+    <!-- 1. HOME: tulisan "Welcome" dan bentuk warna-warni -->
+    <section id="home">
+      <div data-gambar="panggung"></div>
+    </section>
+
+    <!-- 2. ABOUT: perkenalan, foto, lalu kartu yang muncul saat di-scroll -->
+    <section id="about">
+      <h2><span class="gerak" id="judulAbout">About Me</span></h2>
+      <div class="profil">
+        <div>
+          <h3>
+            <span class="gerak"
+              ><span class="huruf" style="color: var(--biru)">H</span
+              ><span class="huruf" style="color: var(--merah)">i</span
+              ><span class="huruf" style="color: var(--kuning)">,</span>
+              <span class="huruf" style="color: var(--biru)">I</span
+              ><span class="huruf" style="color: var(--hijau)">'</span
+              ><span class="huruf" style="color: var(--merah)">m</span></span
+            ><br /><span class="gerak nama" id="namaHi">Nama Kamu</span>
+          </h3>
+          <a class="tombol" href="cv.html" target="_blank">Lihat CV</a>
+        </div>
+        <div class="foto" id="foto">
+          <img alt="Foto saya" />
+          <img class="rahasia" alt="" />
+        </div>
+        <div>
+          <p id="perkenalan"></p>
+          <a class="tombol" href="#portofolio">Lihat proyek</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="alur">
+      <div data-gambar="ekor"></div>
+      <div id="tumbuh">
+        <div class="pin">
+          <div data-gambar="adegan"></div>
+          <svg width="0" height="0" style="position: absolute">
+            <filter id="air" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency=".006 .012"
+                numOctaves="1"
+                result="riuh"
+              />
+              <feDisplacementMap
+                id="kuatAir"
+                in="SourceGraphic"
+                in2="riuh"
+                scale="0"
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+          </svg>
+          <div id="kotak">
+            <div id="bento">
+              <div class="kartu" style="grid-column: 1/4; background: #2b57a6">
+                <b>6</b>Projects
+              </div>
+              <div class="kartu" style="background: var(--hijau)">
+                <b>6</b>Certificates
+              </div>
+              <div class="kartu" style="background: var(--kuning); color: #111">
+                <b>5</b>Awards
+              </div>
+              <div class="kartu" style="background: var(--merah)">
+                <a href="cv.html" target="_blank" style="color: inherit; text-decoration: none"><b>CV</b><br />Curriculum Vitae</a>
+              </div>
+              <div class="kartu musik" id="musik">
+                <h3>MUSIC</h3>
+                <div class="piring"></div>
+                <button id="putarLagu">▶ Putar</button>
+                <audio id="lagu" src="img/lagu.mp3" loop></audio>
+                <audio id="lagu2" src="img/lagu.mp3" loop></audio>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. PORTOFOLIO: tulisan besar yang nge-zoom, lalu daftar proyek -->
+      <div id="zoom">
+        <div class="pin">
+          <span class="hias" style="left: 6%; top: 30%; color: var(--kuning)"
+            >●</span
+          >
+          <span class="hias" style="right: 23%; top: 24%; color: var(--kuning)"
+            >◇</span
+          >
+          <span class="hias" style="right: 9%; top: 33%; color: var(--biru)"
+            >+</span
+          >
+          <span class="hias" style="left: 5%; bottom: 14%; color: var(--merah)"
+            >○</span
+          >
+          <span class="hias" style="right: 8%; bottom: 16%; color: var(--hijau)"
+            >●</span
+          >
+          <div class="scroll">Scroll<br />↓</div>
+          <div id="judul">POR<span id="hurufT">T</span>OFOLIO</div>
+          <div id="putih"></div>
+        </div>
+      </div>
+    </div>
+    <!-- akhir #alur -->
+
+    <section id="portofolio" class="terang">
+      <div data-gambar="ulir"></div>
+      <h2 style="position: relative">Portofolio</h2>
+      <div class="tab">
+        <button class="aktif" data-t="proyek">Projects</button>
+        <button data-t="sertifikat">Certificates</button>
+        <button data-t="penghargaan">Awards</button>
+      </div>
+      <button
+        class="geser"
+        style="left: 1vw"
+        data-arah="-1"
+        aria-label="Sebelumnya"
+      >
+        ❮
+      </button>
+      <button
+        class="geser"
+        style="right: 1vw"
+        data-arah="1"
+        aria-label="Berikutnya"
+      >
+        ❯
+      </button>
+      <div class="daftar" id="daftar"></div>
+      <dialog id="detail">
+        <h3></h3>
+        <p></p>
+        <form method="dialog"><button>Tutup</button></form>
+      </dialog>
+    </section>
+
+    <!-- 4. KONTAK: media sosial dan footer -->
+    <section id="contact" class="terang" style="min-height: 60vh">
+      <h2>Temukan saya</h2>
+      <div class="sosmed">
+        <a
+          class="gerak goyang"
+          style="background: #0a66c2"
+          href="https://linkedin.com/in/username"
+          target="_blank"
+          >LinkedIn</a
+        >
+        <a
+          class="gerak lompat"
+          style="background: #c13584"
+          href="https://instagram.com/username"
+          target="_blank"
+          >Instagram</a
+        >
+        <a
+          class="gerak goyang"
+          style="background: #222"
+          href="https://github.com/username"
+          target="_blank"
+          >GitHub</a
+        >
+        <a
+          class="gerak lompat"
+          style="background: #111"
+          href="https://tiktok.com/@username"
+          target="_blank"
+          >TikTok</a
+        >
+      </div>
+    </section>
+
+    <div class="terang" style="padding-top: 20px; overflow: hidden">
+      <footer>
+        <div id="alat"></div>
+        <div id="namaBesar" class="nama">Nama Kamu</div>
+      </footer>
+    </div>
+
+    <script src="js/gambar.js"></script>
+    <script src="js/profil.js"></script>
+    <script src="js/1-data.js"></script>
+    <script src="js/2-gerak.js"></script>
+    <script src="js/3-huruf.js"></script>
+    <script src="js/4-interaksi.js"></script>
+    <script src="js/5-ledakan.js"></script>
+    <script src="js/6-scroll.js"></script>
+    <script src="js/7-tambahan.js"></script>
+  </body>
+</html>

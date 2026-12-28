@@ -1,0 +1,339 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.page {
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+}
+
+.sidebar {
+    background-color: #0b1a3e;
+    overflow-y: auto;
+    padding-bottom: 30px;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: start;
+    row-gap: 16px;
+}
+
+.arch-shape {
+    position: relative;
+    width: 200px;
+    height: 220px;
+    background-color: azure;
+    border-radius: 0 0 100px 100px;
+    margin: 0 auto 20px auto;
+    flex-shrink: 0;
+}
+
+.photo-badge__img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid rgb(35, 64, 133);
+    object-fit: cover;
+}
+
+.info-section-card {
+    background-color: rgb(35, 64, 133);
+    padding: 25px 24px 40px 24px;
+    position: relative;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 35px) 100%, 0 100%);
+}
+
+.info-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 14px;
+}
+
+.info-section h2 {
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.contact-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+}
+
+.contact-item {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    column-gap: 10px;
+    align-items: center;
+    color: #ffffff;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.contact-item.alignment-top {
+    align-items: start;
+}
+
+.contact-icon {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.contact-icon.icon-location {
+    margin-top: 2px;
+}
+
+.contact-item .label {
+    width: 75px;
+}
+
+.contact-item .value {
+    word-break: break-word;
+}
+
+.info-item {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.info-section .label {
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.info-section .label-school {
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.info-section .value-year {
+    color: #a1b5e6;
+    font-size: 0.8rem;
+    margin: 1px 0;
+}
+
+.info-section .value {
+    color: #e2e8f0;
+    font-size: 0.85rem;
+}
+
+.content {
+    background-color: #ffffff;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: start;
+}
+
+.content-header {
+    padding: 50px 50px 10px 50px;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.content-header h1 {
+    font-size: 3rem;
+    color: #234085;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.content-header .subtitle {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #234085;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.header-line {
+    width: 100%;
+    height: 4px;
+    background-color: #234085;
+}
+
+.profile-desc {
+    padding: 15px 50px 30px 50px;
+}
+
+.profile-desc p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #111111;
+    text-align: justify;
+}
+
+.content-section {
+    padding: 30px 50px;
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+}
+
+.bg-light-purple {
+    background-color: #e2e8f7;
+}
+
+.bg-white {
+    background-color: #ffffff;
+}
+
+.section-title-badge {
+    background-color: #234085;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 8px 0;
+    width: 250px;
+    text-align: center;
+    border-radius: 6px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.skill-list {
+    width: 100%;
+    max-width: 550px;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 15px;
+}
+
+.skill-list li {
+    display: grid;
+    grid-template-columns: 250px 80px 100px;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    color: #111111;
+}
+
+.skill-list .pct-text {
+    text-align: right;
+}
+
+.skill-list .level-text {
+    text-align: right;
+}
+
+.font-bold {
+    font-weight: 700;
+}
+
+.project-list, .achievement-list, .hobby-list {
+    width: 100%;
+    max-width: 550px;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+}
+
+.project-list li, .achievement-list li, .hobby-list li {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #111111;
+    position: relative;
+    padding-left: 25px;
+}
+
+.project-list li::before, .achievement-list li::before, .hobby-list li::before {
+    position: absolute;
+    left: 0;
+    font-weight: 500;
+}
+
+/* Nomor daftar dihitung otomatis */
+.project-list, .achievement-list, .hobby-list {
+    counter-reset: nomor;
+}
+
+.project-list li::before, .achievement-list li::before, .hobby-list li::before {
+    counter-increment: nomor;
+    content: counter(nomor) ". ";
+}
+
+/* Wajah tidak terpotong */
+.photo-badge__img {
+    object-position: top;
+    background-color: #ffffff;
+}
+
+.tombol-kembali {
+    position: fixed;
+    top: 12px;
+    right: 24px;
+    z-index: 10;
+    padding: 10px 20px;
+    border-radius: 30px;
+    background: #234085;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* Tampilan HP */
+@media (max-width: 750px) {
+    .page {
+        width: 100%;
+        height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .content-header,
+    .profile-desc,
+    .content-section {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .content-header h1 {
+        font-size: 2.2rem;
+    }
+
+    .skill-list li {
+        grid-template-columns: 1fr auto;
+    }
+}
+
+@media print {
+    .tombol-kembali {
+        display: none;
+    }
+}
+
+/* animasi CV: halaman memantul masuk */
+.page {
+    animation: masuk-cv 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes masuk-cv {
+    from {
+        opacity: 0;
+        transform: scale(0.3) rotate(-12deg);
+    }
+}
+@media print {
+    .page {
+        animation: none;
+    }
+}

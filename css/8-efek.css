@@ -1,0 +1,316 @@
+/* FILE INI MENGATUR: Tambahan dan perbaikan (dibaca terakhir, jadi menimpa file sebelumnya) */
+
+/* ===== TAMBAHAN: dekorasi, wireframe, carousel ===== */
+.hias {
+  position: absolute;
+  font-size: 2rem;
+  animation: layang 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes layang {
+  50% {
+    translate: 0 -22px;
+    rotate: 90deg;
+  }
+}
+
+.scroll {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 1rem;
+  font-weight: 400;
+  opacity: 0.6;
+  text-align: center;
+}
+
+.tombol {
+  border: 3px solid transparent;
+  background:
+    linear-gradient(var(--gelap), var(--gelap)) padding-box,
+    conic-gradient(
+        var(--merah),
+        var(--kuning),
+        var(--biru),
+        var(--hijau),
+        var(--merah)
+      )
+      border-box;
+}
+
+#wire {
+  position: absolute;
+  inset: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 2fr;
+  grid-template-rows: 30px 1fr 1fr;
+  gap: 14px;
+  pointer-events: none;
+}
+
+#wire i {
+  background: #ffffff26;
+  border-radius: 14px;
+}
+
+#wire i:first-child {
+  grid-column: 1/5;
+  background: radial-gradient(circle, #fff 6px, #0000 7px) 0 50%/22px 100%
+    repeat-x;
+  width: 66px;
+}
+
+#wire i:nth-child(2) {
+  grid-column: 1/4;
+}
+
+#wire i:nth-child(3) {
+  grid-column: 4;
+  grid-row: 2/4;
+  background: #0003;
+}
+
+#wire::after {
+  content: "⌖";
+  position: absolute;
+  left: 55%;
+  top: 40%;
+  font-size: 9rem;
+  line-height: 1;
+  color: #fff9;
+  animation: layang 5s infinite;
+}
+
+.daftar {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 16px 4px 30px;
+}
+
+.item {
+  flex: 0 0 min(360px, 82vw);
+  scroll-snap-align: start;
+}
+
+.item button {
+  margin-top: 14px;
+  background: var(--biru);
+  color: #fff;
+}
+
+.geser {
+  position: absolute;
+  top: 65%;
+  z-index: 5;
+  background: var(--biru);
+  color: #fff;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+dialog {
+  margin: auto;
+  border: 0;
+  border-radius: 20px;
+  padding: 30px;
+  width: min(480px, 90vw);
+}
+
+dialog::backdrop {
+  background: #000a;
+}
+
+dialog h3 {
+  margin-bottom: 12px;
+}
+
+dialog button {
+  margin-top: 20px;
+}
+
+#home {
+  display: grid;
+  place-items: center;
+  padding: 100px 0 0;
+  font-size: 16px;
+}
+
+#home {
+  display: block;
+}
+
+#panggung {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 100px);
+  overflow: visible;
+}
+
+#panggung g.gerak {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.kata {
+  font-size: 112px;
+  font-weight: 600;
+  fill: #eee;
+}
+
+.huruf {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    translate 0.15s,
+    rotate 0.15s,
+    font-weight 0.15s;
+}
+
+#adegan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.adegan g.gerak {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.kata.judulBesar {
+  font-size: 128px;
+}
+
+#kotak {
+  position: absolute;
+  margin: 0;
+  background: #0d1017;
+  opacity: 0;
+}
+
+#bento {
+  opacity: 1;
+}
+
+span.huruf {
+  display: inline-block;
+  white-space: pre;
+}
+
+.riak,
+.tetes {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.riak {
+  width: 120vmax;
+  height: 120vmax;
+  translate: -50% -50%;
+  background: radial-gradient(
+    circle,
+    #0000 30%,
+    #0b102099 42%,
+    #6fb0ffee 53%,
+    #4f8dff99 60%,
+    #0000 70%
+  );
+}
+
+.tetes {
+  background: radial-gradient(circle at 35% 35%, #fff, #6fb0ff 45%, #2d62c6);
+  box-shadow: 0 0 12px #6fb0ff;
+}
+
+.latarZoom {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.latarZoom path {
+  fill: none;
+  stroke: var(--biru);
+  stroke-width: 37;
+  stroke-linecap: round;
+}
+
+#judul {
+  position: relative;
+}
+
+#alur {
+  position: relative;
+}
+
+#ekor {
+  position: absolute;
+  left: 0;
+  top: 235vh;
+  width: 100%;
+  height: 120vh;
+  overflow: visible;
+  pointer-events: none;
+}
+
+#ekor path {
+  fill: none;
+  stroke: var(--biru);
+  stroke-width: 37;
+  stroke-linecap: round;
+}
+
+
+/* Foto tanpa bingkai */
+.foto {
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+}
+
+.foto img {
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.foto .rahasia {
+  background: none;
+}
+
+/* 1. Nama di bawah "Hi, I'm" */
+#namaHi {
+  white-space: nowrap !important;
+  font-size: 4rem !important;
+}
+
+/* 2. Nama besar paling bawah */
+#namaBesar {
+  font-size: 11vw !important;
+}
+
+/* Foto utama jadi blur saat kursor mendekat */
+.foto img:not(.rahasia) {
+  transition: filter 0.4s;
+}
+
+.foto:hover img:not(.rahasia) {
+  filter: blur(6px);
+}
+
+/* Bagian bawah foto memudar */
+.foto {
+  -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+}

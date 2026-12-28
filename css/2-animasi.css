@@ -1,0 +1,59 @@
+/* FILE INI MENGATUR: Gerakan: goyang, putar, lompat, melebar */
+
+/* ===== ELEMEN YANG BISA DIGERAKKAN ===== */
+.gerak {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: translate 0.25s;
+  display: inline-block;
+}
+
+.gerak:active {
+  cursor: grabbing;
+  transition: none;
+}
+
+.goyang.dekat {
+  animation: goyang 0.6s infinite;
+}
+
+.putar.dekat {
+  animation: putar 1s linear infinite;
+}
+
+.lompat.dekat {
+  animation: lompat 0.6s infinite;
+}
+
+.lebar {
+  transition:
+    width 0.4s,
+    translate 0.25s;
+}
+
+.lebar.dekat {
+  width: 3.6em !important;
+}
+
+@keyframes goyang {
+  25% {
+    transform: rotate(12deg);
+  }
+  75% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes putar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lompat {
+  50% {
+    transform: translateY(-18px) scale(1.08);
+  }
+}
+

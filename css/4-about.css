@@ -1,0 +1,149 @@
+/* FILE INI MENGATUR: Bagian About, foto, dan kartu */
+
+/* ===== ABOUT ===== */
+.profil {
+  display: grid;
+  grid-template-columns: 1fr 340px 1fr;
+  gap: 30px;
+  align-items: center;
+  margin-top: 50px;
+}
+
+.profil h3 {
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1.15;
+}
+
+.foto {
+  position: relative;
+  height: 420px;
+  border-radius: 200px 200px 20px 20px;
+  overflow: hidden;
+  background: #263250;
+  --x: 50%;
+  --y: 50%;
+  --r: 0px;
+}
+
+.foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.foto .rahasia {
+  clip-path: circle(var(--r) at var(--x) var(--y));
+  transition: clip-path 0.15s;
+  background: var(--merah);
+}
+
+.tombol {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 28px;
+  border: 2px solid var(--biru);
+  border-radius: 40px;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Kotak biru yang membesar saat di-scroll */
+#tumbuh {
+  height: 320vh;
+}
+
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+#kotak {
+  width: min(1100px, 92vw);
+  height: min(560px, 75vh);
+  margin-top: 60px;
+  background: var(--biru);
+  border-radius: 24px;
+  padding: 20px;
+  position: relative;
+}
+
+#bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 1.6fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+  height: 100%;
+  opacity: 0;
+}
+
+.kartu {
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  font-size: 1.1rem;
+  transition: 0.3s;
+}
+
+.kartu:hover {
+  scale: 1.04;
+  rotate: -1deg;
+}
+
+.kartu b {
+  font-size: clamp(2rem, 4vw, 3.6rem);
+}
+
+#slogan {
+  position: absolute;
+  text-align: center;
+  font-size: clamp(2rem, 6vw, 5rem);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.musik {
+  grid-column: 4;
+  grid-row: 1/3;
+  background: #1f1f1f;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.piring {
+  width: min(200px, 70%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(#111 0 4px, #333 5px 6px);
+  border: 30px solid #111;
+}
+
+.main .piring {
+  animation: putar 3s linear infinite;
+}
+
+.piring::after {
+  content: "♪";
+  display: block;
+  text-align: center;
+  font-size: 3rem;
+  color: var(--kuning);
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: 30px;
+  padding: 12px 26px;
+  cursor: pointer;
+}
+

@@ -1,0 +1,605 @@
+/* FILE INI MENGATUR: navbar, garis biru, dan detail proyek */
+
+/* Navbar transparan */
+nav {
+  background: rgba(16, 19, 27, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+/* Ikon di atas navbar: dipakai kalau img/ikon/navbar.png ada */
+nav.ada-ikon #pil::before {
+  content: "";
+  height: 44px;
+  width: 44px;
+  border-radius: 0;
+  background: url("../img/ikon/navbar.png") center / contain no-repeat;
+}
+
+/* Garis biru: satu garis panjang menggantikan dua garis lama */
+#latar > path,
+#ekor {
+  visibility: hidden;
+}
+#garisPanjang {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+#garisPanjang path {
+  fill: none;
+  stroke: var(--biru);
+  stroke-width: 34;
+  stroke-linecap: round;
+}
+
+/* Deskripsi di kartu hanya 3 baris */
+.item p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* Jendela detail */
+#detail {
+  width: min(760px, 92vw);
+  max-height: 90vh;
+}
+#detail img {
+  width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+  margin-bottom: 16px;
+}
+#detail p {
+  white-space: pre-line;
+  line-height: 1.6;
+}
+
+/* Foto di jendela detail dibuat besar */
+#detail {
+  width: 92vw;
+  max-width: 1000px;
+}
+#detail img {
+  height: 65vh;
+  max-height: none;
+  cursor: zoom-in;
+}
+.item img {
+  cursor: pointer;
+}
+#layarPenuh {
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  padding: 16px;
+  border: 0;
+  border-radius: 0;
+  background: #000e;
+  cursor: zoom-out;
+}
+#layarPenuh img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Kotak biru berganti menjadi kartu saat di-scroll */
+#garisPanjang {
+  z-index: 0;
+}
+body {
+  overflow-x: clip;
+}
+#adegan {
+  opacity: var(--jendela, 1) !important;
+  visibility: visible !important;
+}
+#kotak {
+  opacity: var(--kartu, 0) !important;
+  clip-path: none !important;
+  pointer-events: var(--klik, none) !important;
+}
+
+/* Ujung garis biru tetap bulat, tidak terpotong */
+#garisPanjang {
+  overflow: visible;
+}
+
+/* Stiker ikon di footer: tanpa kotak warna, susunan zig-zag */
+#alat {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  justify-items: center;
+  align-items: start;
+  gap: 0;
+  padding: 80px 30px 0;
+}
+.stiker:nth-child(even) {
+  margin-top: 120px;
+}
+.stiker:has(img) {
+  background: none !important;
+  border: 0;
+  padding: 0;
+}
+.stiker img {
+  width: clamp(40px, 6vw, 100px);
+  height: auto;
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff)
+    drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
+    drop-shadow(0 8px 8px #0004);
+}
+#namaBesar {
+  margin-top: -90px;
+}
+/* Nama di lapisan bawah, ikon menimpanya */
+footer {
+  min-height: 340px;
+}
+#namaBesar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+}
+
+/* Hantu di atas navbar, bingkainya tetap bulat */
+:root {
+  --hantu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8C28 8 22 28 22 48L8 66L22 62L18 90L32 80L42 92L52 80L64 92L70 78L84 86C76 70 78 62 78 48L94 58C88 40 80 40 76 36C72 18 64 8 50 8Z' fill='%23111'/%3E%3Cellipse cx='41' cy='34' rx='5' ry='7' fill='%23fff'/%3E%3Cellipse cx='61' cy='34' rx='5' ry='7' fill='%23fff'/%3E%3Cellipse cx='51' cy='52' rx='6' ry='8' fill='%23fff'/%3E%3C/svg%3E");
+}
+#pil::before,
+nav.ada-ikon #pil::before {
+  content: "";
+  width: 44px;
+  height: 44px;
+  top: -46px;
+  border-radius: 50%;
+  background: #fff var(--hantu) center / 80% no-repeat;
+}
+nav.ada-ikon #pil::before {
+  background-image: url("../img/ikon/navbar.png");
+}
+
+/* Bentuk melayang di Portofolio */
+.apung {
+  position: absolute;
+  font-size: 2rem;
+  pointer-events: none;
+  animation: apung 5s ease-in-out infinite alternate;
+}
+@keyframes apung {
+  to {
+    translate: 30px -50px;
+    rotate: 220deg;
+  }
+}
+
+/* Stiker footer membesar mengecil terus */
+.stiker {
+  animation: denyut 1.2s ease-in-out infinite alternate;
+}
+.stiker:nth-child(even) {
+  animation-delay: -0.6s;
+}
+@keyframes denyut {
+  from {
+    scale: 0.88;
+  }
+  to {
+    scale: 1.14;
+  }
+}
+
+.percik {
+  position: fixed;
+  z-index: 50;
+  font-size: 1.6rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* Tirai hantu */
+.tirai {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #3a6cc6;
+  color: #fff;
+  font-size: 1.3rem;
+}
+.tirai .hantu {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  background: #fff var(--hantu) center / 80% no-repeat;
+  animation: melayang 0.6s ease-in-out infinite alternate;
+}
+@keyframes melayang {
+  from {
+    translate: -20px 0;
+    rotate: -10deg;
+  }
+  to {
+    translate: 20px -20px;
+    rotate: 10deg;
+  }
+}
+
+/* Kartu sertifikat dan penghargaan: foto saja */
+.foto-saja .item {
+  position: relative;
+}
+.foto-saja .item h3,
+.foto-saja .item p,
+.foto-saja .item button:not(.lihat) {
+  display: none;
+}
+.foto-saja .item div {
+  height: 260px;
+  margin: 0;
+  background-size: cover !important;
+  transition: filter 0.3s;
+}
+.foto-saja .item:hover div {
+  filter: brightness(0.6);
+}
+.foto-saja .item .lihat {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  margin: 0;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.foto-saja .item:hover .lihat,
+.foto-saja .item .lihat:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .foto-saja .item .lihat {
+    opacity: 1;
+  }
+}
+#layarPenuh .tutup {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+/* Judul bergelombang terus */
+.huruf.naik {
+  animation: naik 1.8s ease-in-out infinite;
+}
+@keyframes naik {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Hiasan bergerak */
+.hiasan {
+  position: absolute;
+  pointer-events: none;
+  transition: translate 0.4s ease-out;
+}
+.hiasan i {
+  display: block;
+  width: 56px;
+  height: 56px;
+  animation: keliling 6s ease-in-out infinite alternate;
+}
+.hiasan .cincin {
+  border: 12px solid #f94141;
+  border-radius: 50%;
+}
+.hiasan .kotak {
+  border: 10px solid #3a6cc6;
+  border-radius: 14px;
+}
+.hiasan .bintang {
+  background: #f7c035;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.hiasan .segi {
+  background: #108558;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.hiasan .keriting {
+  width: 110px;
+  height: 36px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 36'%3E%3Cpath d='M6 18Q20 0 34 18T62 18T90 18T104 14' fill='none' stroke='%233a6cc6' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.hiasan .titik {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #c13584;
+}
+@keyframes keliling {
+  50% {
+    scale: 1.3;
+  }
+  to {
+    translate: 40px -45px;
+    rotate: 200deg;
+  }
+}
+
+/* Contact: tombol naik turun dan pita berjalan */
+#contact {
+  overflow: hidden;
+  padding-bottom: 140px;
+}
+.sosmed a {
+  position: relative;
+  animation: apungTombol 2s ease-in-out infinite alternate;
+}
+.sosmed a:nth-child(even) {
+  animation-delay: -1s;
+}
+@keyframes apungTombol {
+  from {
+    top: -10px;
+    box-shadow: 0 8px 14px #0002;
+  }
+  to {
+    top: 10px;
+    box-shadow: 0 24px 30px #0004;
+  }
+}
+.pita {
+  position: absolute;
+  left: -5%;
+  bottom: 40px;
+  width: 110%;
+  padding: 14px 0;
+  rotate: -2deg;
+  overflow: hidden;
+  background: #f7c035;
+  color: #111;
+  font-size: 1.4rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pita div {
+  width: max-content;
+  animation: jalan 25s linear infinite;
+}
+@keyframes jalan {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* Galeri foto */
+#galeri {
+  position: relative;
+  z-index: 2;
+  margin-top: -100vh;
+}
+#galeri.penuh {
+  background: var(--terang);
+}
+.galeriLayar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+.galeriLayar img {
+  position: absolute;
+  translate: -50% -50%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 6px solid #fff;
+  border-radius: 14px;
+  box-shadow: 0 14px 30px #0003;
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    opacity 0.4s,
+    scale 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.galeriLayar img.muncul {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Latar Home: titik-titik dan cahaya warna yang bergerak */
+#home {
+  isolation: isolate;
+  overflow: hidden;
+}
+#home::before,
+#home::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+#home::before {
+  inset: -20%;
+  background:
+    radial-gradient(circle at 20% 30%, #3a6cc655, transparent 30%),
+    radial-gradient(circle at 80% 25%, #f9414140, transparent 28%),
+    radial-gradient(circle at 70% 80%, #10855850, transparent 30%),
+    radial-gradient(circle at 25% 80%, #f7c03535, transparent 28%);
+}
+#home::after {
+  inset: 0;
+  /* lapisan atas memudarkan bagian bawah, lapisan bawah titik-titik */
+  background-image:
+    linear-gradient(to bottom, transparent 60%, var(--gelap) 96%),
+    radial-gradient(#ffffff1f 1.5px, transparent 1.5px);
+  background-size:
+    100% 100%,
+    34px 34px;
+}
+@keyframes cahaya {
+  to {
+    transform: translate(8%, -6%) rotate(12deg) scale(1.1);
+  }
+}
+@keyframes titikJalan {
+  to {
+    background-position: 34px 34px;
+  }
+}
+
+#homeHp {
+  display: none;
+}
+
+/* ===== Tampilan HP ===== */
+@media (max-width: 800px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+  nav {
+    width: max-content;
+    max-width: 98vw;
+    padding: 6px;
+  }
+  nav a {
+    padding: 10px 9px;
+    font-size: 0.8rem;
+  }
+  #pil {
+    top: 6px;
+    bottom: 6px;
+  }
+
+  #panggung {
+    visibility: hidden;
+    position: absolute;
+  }
+  #homeHp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    font-size: 13vw;
+    line-height: 1;
+  }
+  #homeHp div {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  #homeHp i {
+    display: block;
+    width: 1em;
+    height: 1em;
+    animation: keliling 4s ease-in-out infinite alternate;
+  }
+  #homeHp small {
+    font-size: 1rem;
+    opacity: 0.6;
+  }
+  #homeHp b {
+    animation: naik 2s ease-in-out infinite;
+  }
+  .h-pil {
+    width: 2.2em !important;
+    border-radius: 1em;
+    background: #f94141;
+  }
+  .h-bulat {
+    border-radius: 50%;
+    background: #f94141;
+  }
+  .h-segitiga {
+    background: #3a6cc6;
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+  }
+  .h-bintang {
+    background: #f94141;
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  }
+  .h-kotak {
+    border: 0.18em solid #108558;
+    border-radius: 0.2em;
+  }
+  #homeHp .kuning {
+    background: #f7c035;
+  }
+
+  .foto {
+    height: 340px;
+  }
+  #garisPanjang path {
+    stroke-width: 16;
+  }
+  #bento {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 1fr 1fr 1fr;
+  }
+  .musik {
+    grid-column: 1 / 4 !important;
+  }
+  .kartu {
+    font-size: 0.8rem;
+    padding: 10px;
+  }
+
+  .tab {
+    gap: 6px;
+  }
+  .tab button {
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+  .hiasan {
+    scale: 0.55;
+    opacity: 0.6;
+  }
+  .geser {
+    display: none;
+  }
+
+  #alat {
+    grid-template-columns: repeat(4, 1fr);
+    padding: 40px 8px 0;
+    row-gap: 14px;
+  }
+  .stiker {
+    padding: 8px;
+    font-size: 0.75rem;
+  }
+  .stiker:nth-child(even) {
+    margin-top: 30px;
+  }
+  footer {
+    margin: 0 8px 80px;
+    min-height: 330px;
+  }
+}
+
+/* Ringankan: tanpa efek blur di menu */
+nav {
+  backdrop-filter: none;
+}

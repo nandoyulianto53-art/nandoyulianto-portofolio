@@ -1,0 +1,93 @@
+/* FILE INI MENGATUR: Bagian Home */
+
+/* ===== HOME ===== */
+#home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  font-size: clamp(2.5rem, 6.5vw, 6.5rem);
+  font-weight: 700;
+}
+
+.baris {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  flex-wrap: wrap;
+}
+
+.b {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.bulat {
+  border-radius: 50%;
+}
+
+.pil {
+  width: 2.8em;
+  border-radius: 2em;
+  background: var(--merah);
+  position: relative;
+}
+
+.pil::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 1.2em;
+  height: 1.2em;
+  border-radius: 50%;
+  border: 0.34em solid var(--kuning);
+  background: var(--gelap);
+}
+
+.segitiga {
+  background: var(--biru);
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+.bintang {
+  background: var(--merah);
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
+}
+
+.jam {
+  background: var(--kuning);
+  clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%, 40% 50%);
+}
+
+.daun {
+  background: var(--biru);
+  border-radius: 0 100% 0 100%;
+}
+
+.panah {
+  flex: 1;
+  max-width: 40vw;
+  height: 5px;
+  background: #eee;
+  position: relative;
+}
+
+.panah::after {
+  content: "➜";
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  translate: 0 -52%;
+  font-size: 2.2rem;
+}
+

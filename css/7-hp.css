@@ -1,0 +1,42 @@
+/* FILE INI MENGATUR: Penyesuaian untuk layar HP */
+
+/* ===== HP ===== */
+@media (max-width: 800px) {
+  nav {
+    top: auto;
+    bottom: 12px;
+  }
+  nav a {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+  #pil::before {
+    display: none;
+  }
+  .profil {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  #bento {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+  }
+  .musik {
+    grid-column: 1/3;
+    grid-row: 3;
+  }
+  .piring {
+    display: none;
+  }
+  .kartu {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
