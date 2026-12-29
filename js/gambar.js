@@ -83,3 +83,88 @@ window.requestAnimationFrame = (fungsi) => {
     { passive: true },
   ),
 );
+
+/* ===== MODE HP: ringan, tanpa animasi scroll dan seret ===== */
+if (matchMedia("(max-width: 800px), (hover: none) and (pointer: coarse)").matches) {
+  window.requestAnimationFrame = () => 0; // hentikan semua animasi per frame
+  addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".gerak").forEach((el) => (el.onpointerdown = null));
+
+    // PORTOFOLIO: huruf muncul satu per satu, lalu zoom ke huruf T
+    const bagian = document.querySelector("#zoom");
+    const judul = document.querySelector("#judul");
+    const putih = document.querySelector("#putih");
+    const batasi = (n) => Math.min(1, Math.max(0, n));
+    let menunggu = false;
+    function zoomHp() {
+      menunggu = false;
+      const r = bagian.getBoundingClientRect();
+      const masuk = 1 - r.top / innerHeight;
+      document.querySelectorAll(".hurufJudul").forEach((huruf, i) => {
+        const tampil = batasi((masuk - 0.2 - i * 0.07) / 0.15);
+        huruf.style.opacity = tampil;
+        huruf.style.translate = `0 ${(1 - tampil) * 60}px`;
+      });
+      const z = batasi(-r.top / (r.height - innerHeight));
+      const t = document.querySelector("#hurufT");
+      const geser = t.offsetParent === judul ? 0 : judul.offsetLeft;
+      const tengahT = t.offsetLeft - geser + t.offsetWidth / 2;
+      judul.style.transformOrigin = `${tengahT}px 50%`;
+      judul.style.transform = `translateX(${(judul.offsetWidth / 2 - tengahT) * batasi(z * 2)}px) rotate(${-8 * batasi(z * 2)}deg) scale(${1 + z * z * z * 70})`;
+      putih.style.opacity = batasi((z - 0.6) * 3); // gelap memudar jadi putih
+    }
+    addEventListener(
+      "scroll",
+      () => {
+        if (menunggu) return;
+        menunggu = true;
+        rafAsli(zoomHp);
+      },
+      { passive: true },
+    );
+    zoomHp();
+
+    // Muncul saat di-scroll
+    const pengamat = new IntersectionObserver(
+      (daftar) =>
+        daftar.forEach(({ isIntersecting, target }) => {
+          if (!isIntersecting) return;
+          pengamat.unobserve(target);
+          const miring = Math.random() > 0.5 ? 8 : -8;
+          target.animate(
+            [{ opacity: 0, transform: `translateY(60px) rotate(${miring}deg) scale(0.7)` }, { opacity: 1, transform: "none" }],
+            { duration: 700, easing: "cubic-bezier(0.3, 1.5, 0.5, 1)", fill: "backwards" },
+          );
+        }),
+      { threshold: 0.1 },
+    );
+    const amati = () =>
+      document
+        .querySelectorAll("#judulAbout, .profil > *, .kartu, .item, .galeriLayar img, .sosmed a, .stiker")
+        .forEach((el) => {
+          if (el.dataset.diamati) return;
+          el.dataset.diamati = "ya";
+          pengamat.observe(el);
+        });
+    amati();
+    new MutationObserver(amati).observe(document.body, { childList: true, subtree: true });
+
+    // Sentuh layar: ikon kecil berhamburan
+    addEventListener("click", (e) => {
+      ["□", "○", "✕", "✿", "+", "★"].forEach((bentuk, i) => {
+        const el = document.createElement("span");
+        el.className = "percik";
+        el.textContent = bentuk;
+        el.style.color = ["#3a6cc6", "#f94141", "#f7c035", "#108558"][i % 4];
+        el.style.left = e.clientX + "px";
+        el.style.top = e.clientY + "px";
+        document.body.append(el);
+        const sudut = (i / 6) * Math.PI * 2;
+        el.animate(
+          [{ translate: "0 0", scale: 1 }, { translate: `${Math.cos(sudut) * 70}px ${Math.sin(sudut) * 70}px`, scale: 0, rotate: "300deg" }],
+          { duration: 700, easing: "ease-out", fill: "forwards" },
+        ).onfinish = () => el.remove();
+      });
+    });
+  });
+}
