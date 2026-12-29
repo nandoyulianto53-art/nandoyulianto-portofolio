@@ -438,10 +438,42 @@ const siapGaleri = new Promise((mulai) => {
 const homeHp = document.createElement("div");
 homeHp.id = "homeHp";
 homeHp.innerHTML = `
-  <div><i class="h-pil"></i><i class="h-bulat"></i><i class="h-segitiga"></i></div>
-  <b>Welcome,</b>
-  <div><i class="h-bintang"></i><b>to my</b></div>
-  <b>Portofolio</b>
-  <div><i class="h-kotak"></i><i class="h-bulat kuning"></i><i class="h-bintang kuning"></i></div>
+  <div class="gd">
+    <svg class="gd-pena" viewBox="0 0 90 80">
+      <path d="M8 30Q10 62 40 70M8 30Q30 8 60 8" fill="none" stroke="#3b9cff" stroke-width="2"/>
+      <path d="M22 30L58 16L76 38L62 60L42 56Z" fill="#3b9cff"/>
+      <path d="M22 30L52 40" stroke="#000" stroke-width="3"/><circle cx="53" cy="40" r="5" fill="#000"/>
+      <g fill="#3b9cff"><circle cx="8" cy="30" r="5"/><circle cx="60" cy="8" r="5"/><circle cx="40" cy="70" r="5"/></g>
+    </svg>
+    <div class="gd-kecil">Welcome to my</div>
+    <div class="gd-besar">Porto<span>folio</span></div>
+    <div class="gd-kotak"></div>
+  </div>
+  <div class="gd-alat"><div><b>тT</b>size</div><div><b>I</b>padding</div><div><b>◆</b>color</div><div><b>▨</b>texture</div><div><b>◎</b>opacity</div><div><b>Ab</b>font</div><div><b>B</b>style</div><div><b>❏</b>to front</div><div><b>❐</b>to back</div><div><b>✥</b>position</div></div>
   <small>Scroll ↓</small>`;
+document.head.insertAdjacentHTML(
+  "beforeend",
+  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@800&display=swap">',
+);
 $("#home").append(homeHp);
+
+/* ---------- 19. Layar ditahan sampai ledakan air selesai ---------- */
+const ledakanAsli = ledakanAir;
+let posisiTahan = null;
+window.ledakanAir = (x, y) => {
+  ledakanAsli(x, y);
+  if (posisiTahan !== null) return;
+  posisiTahan = scrollY;
+  setTimeout(() => (posisiTahan = null), 1700); // lama ditahan (milidetik)
+};
+const tahan = (e) => {
+  if (posisiTahan !== null) e.preventDefault();
+};
+addEventListener("wheel", tahan, { passive: false });
+addEventListener("touchmove", tahan, { passive: false });
+addEventListener("keydown", (e) => {
+  if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "End", "Home"].includes(e.key)) tahan(e);
+});
+addEventListener("scroll", () => {
+  if (posisiTahan !== null && Math.abs(scrollY - posisiTahan) > 2) scrollTo({ top: posisiTahan, behavior: "instant" });
+});
