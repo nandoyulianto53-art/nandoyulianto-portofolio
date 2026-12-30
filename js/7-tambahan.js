@@ -376,7 +376,7 @@ function cariFoto(nomor, jenis = ["jpg", "jpeg", "png", "webp", "JPG"]) {
 // Foto besar dikecilkan dulu supaya scroll tidak macet
 async function kecilkan(img) {
   try {
-    const skala = Math.min(1, 800 / Math.max(img.naturalWidth, img.naturalHeight));
+    const skala = Math.min(1, (innerWidth < 800 ? 500 : 800) / Math.max(img.naturalWidth, img.naturalHeight));
     const kecil = await createImageBitmap(img, {
       resizeWidth: Math.round(img.naturalWidth * skala),
       resizeHeight: Math.round(img.naturalHeight * skala),
@@ -438,22 +438,20 @@ const siapGaleri = new Promise((mulai) => {
 const homeHp = document.createElement("div");
 homeHp.id = "homeHp";
 homeHp.innerHTML = `
-  <div class="gd">
-    <svg class="gd-pena" viewBox="0 0 90 80">
-      <path d="M8 30Q10 62 40 70M8 30Q30 8 60 8" fill="none" stroke="#3b9cff" stroke-width="2"/>
-      <path d="M22 30L58 16L76 38L62 60L42 56Z" fill="#3b9cff"/>
-      <path d="M22 30L52 40" stroke="#000" stroke-width="3"/><circle cx="53" cy="40" r="5" fill="#000"/>
-      <g fill="#3b9cff"><circle cx="8" cy="30" r="5"/><circle cx="60" cy="8" r="5"/><circle cx="40" cy="70" r="5"/></g>
-    </svg>
-    <div class="gd-kecil">Welcome to my</div>
-    <div class="gd-besar">Porto<span>folio</span></div>
-    <div class="gd-kotak"></div>
+  <div class="kanvas">
+    <span class="titik t1"></span><span class="titik t2"></span><span class="titik t3"></span><span class="titik t4"></span>
+    <p class="k-sambut">Welcome to my</p>
+    <p class="k-porto">PORTO</p>
+    <p class="k-folio">FOLIO</p>
+    <svg class="k-kursor" viewBox="0 0 24 24"><path d="M4 2l16 11h-8l-4 8z"/></svg>
+    <span class="k-label">Nando Yulianto</span>
   </div>
-  <div class="gd-alat"><div><b>тT</b>size</div><div><b>I</b>padding</div><div><b>◆</b>color</div><div><b>▨</b>texture</div><div><b>◎</b>opacity</div><div><b>Ab</b>font</div><div><b>B</b>style</div><div><b>❏</b>to front</div><div><b>❐</b>to back</div><div><b>✥</b>position</div></div>
+  <div class="dermaga"><i style="--n:0;--w:#3a6cc6"><svg viewBox="0 0 24 24"><path d="M6 3l13 10h-7l-3 7z"/></svg></i><i style="--n:1;--w:#f94141"><svg viewBox="0 0 24 24"><path d="M12 3l7 10-4 7H9l-4-7zM12 3v9"/></svg></i><i style="--n:2;--w:#f7c035"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></i><i style="--n:3;--w:#108558"><svg viewBox="0 0 24 24"><path d="M20 4l-9 9M10 14c-5-1-3 5-7 6 5 2 10 0 9-4z"/></svg></i><i style="--n:4;--w:#8b5cf6"><svg viewBox="0 0 24 24"><path d="M4 10h11v10H4zM15 3a6 6 0 1 1-.1 0z"/></svg></i><i style="--n:5;--w:#0b9ea8"><svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 1 0 .1 0zM15 15l6 6M7 10h6M10 7v6"/></svg></i></div>
   <small>Scroll ↓</small>`;
+homeHp.querySelector(".k-label").textContent = $(".nama").textContent;
 document.head.insertAdjacentHTML(
   "beforeend",
-  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@800&display=swap">',
+  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@900&display=swap">',
 );
 $("#home").append(homeHp);
 
@@ -461,6 +459,7 @@ $("#home").append(homeHp);
 const ledakanAsli = ledakanAir;
 let posisiTahan = null;
 window.ledakanAir = (x, y) => {
+  if (matchMedia("(max-width: 800px)").matches) return; // HP: tanpa ledakan, supaya ringan
   ledakanAsli(x, y);
   if (posisiTahan !== null) return;
   posisiTahan = scrollY;
@@ -477,3 +476,61 @@ addEventListener("keydown", (e) => {
 addEventListener("scroll", () => {
   if (posisiTahan !== null && Math.abs(scrollY - posisiTahan) > 2) scrollTo({ top: posisiTahan, behavior: "instant" });
 });
+
+/* ---------- 20. HP: kartu berbentuk folder ---------- */
+const folderHp = document.createElement("div");
+folderHp.id = "folderHp";
+[
+  ["proyek", "Projects"],
+  ["sertifikat", "Certificates"],
+  ["penghargaan", "Awards"],
+].forEach(([jenis, nama]) => {
+  const isi = jenis === "cv" ? [] : DATA[jenis];
+  const kertas = jenis === "cv" ? [] : isi.slice(0, 3).map((d) => d[2]);
+  const folder = document.createElement("div");
+  folder.className = "folder";
+  folder.innerHTML = `
+    <div class="f-belakang"></div>
+    ${[0, 1, 2].map((i) => `<div class="f-kertas" style="--n:${i}">${kertas[i] ? `<img src="${kertas[i]}" alt="" loading="lazy">` : ""}</div>`).join("")}
+    <div class="f-depan"><p><b>${jenis === "cv" ? "CV" : isi.length}</b>${nama}</p><button>•••</button></div>`;
+  folder.onclick = (e) => {
+    // ketukan pertama membuka folder, ketukan kedua masuk ke isinya
+    if (!folder.classList.contains("buka") && !e.target.closest("button")) {
+      $$(".folder").forEach((f) => f.classList.remove("buka"));
+      folder.classList.add("buka");
+      return;
+    }
+    if (jenis === "cv") return $('a.tombol[href="cv.html"]').click();
+    $(`.tab button[data-t="${jenis}"]`).click();
+    $("#portofolio").scrollIntoView({ behavior: "instant" });
+  };
+  folderHp.append(folder);
+});
+$("#kotak").before(folderHp);
+
+/* ---------- 21. HP: foto galeri muncul satu per satu ---------- */
+if (matchMedia("(max-width: 800px)").matches) {
+  let antrean = 0;
+  const lihatFoto = new IntersectionObserver((daftar) => {
+    daftar.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      lihatFoto.unobserve(target);
+      target.style.animationDelay = antrean++ * 0.22 + "s";
+      target.classList.add("tampil");
+      setTimeout(() => antrean--, 450);
+    });
+  }, { threshold: 0.2 });
+  new MutationObserver(() => $$(".galeriLayar img").forEach((img) => lihatFoto.observe(img))).observe(galeri, {
+    childList: true,
+    subtree: true,
+  });
+}
+
+/* ---------- 22. Lingkaran pojok Home terlihat utuh ---------- */
+$('#panggung circle[r="102"]')?.setAttribute("cy", "700");
+$('#panggung circle[r="102"]')?.setAttribute("cx", "1765");
+
+/* ---------- 23. HP: tombol CV di atas Lihat proyek ---------- */
+if (matchMedia("(max-width: 800px)").matches) {
+  $('#about a.tombol[href="#portofolio"]').before($('#about a.tombol[href="cv.html"]'));
+}
