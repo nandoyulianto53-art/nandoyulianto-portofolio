@@ -140,7 +140,7 @@ if (matchMedia("(max-width: 800px), (hover: none) and (pointer: coarse)").matche
     );
     const amati = () =>
       document
-        .querySelectorAll("#judulAbout, .profil > *, .kartu, .item, .galeriLayar img, .sosmed a, .stiker")
+        .querySelectorAll("#judulAbout, .profil > *, .kartu, .item, .sosmed a, .stiker")
         .forEach((el) => {
           if (el.dataset.diamati) return;
           el.dataset.diamati = "ya";
