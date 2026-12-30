@@ -495,32 +495,6 @@ nav.ada-ikon #pil::before {
     visibility: hidden;
     position: absolute;
   }
-  #homeHp {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-    font-size: 13vw;
-    line-height: 1;
-  }
-  #homeHp div {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  #homeHp i {
-    display: block;
-    width: 1em;
-    height: 1em;
-    animation: keliling 4s ease-in-out infinite alternate;
-  }
-  #homeHp small {
-    font-size: 1rem;
-    opacity: 0.6;
-  }
-  #homeHp b {
-    animation: naik 2s ease-in-out infinite;
-  }
   .h-pil {
     width: 2.2em !important;
     border-radius: 1em;
@@ -541,9 +515,6 @@ nav.ada-ikon #pil::before {
   .h-kotak {
     border: 0.18em solid #108558;
     border-radius: 0.2em;
-  }
-  #homeHp .kuning {
-    background: #f7c035;
   }
 
   .foto {
@@ -739,15 +710,6 @@ nav {
     scale: 0.45;
     opacity: 0.7;
   }
-  #homeHp i {
-    animation: keliling 3s ease-in-out infinite alternate;
-  }
-  #homeHp b {
-    animation: naik 2s ease-in-out infinite;
-  }
-  #homeHp b:nth-of-type(2) {
-    animation-delay: 0.3s;
-  }
   .huruf.naik {
     animation: naik 1.8s ease-in-out infinite;
   }
@@ -836,22 +798,38 @@ nav {
   }
 }
 
-/* ===== Home versi HP: gaya desainer grafis ===== */
-#homeHp {
+/* ===== Home versi HP: stiker warna-warni ===== */
+#homeHp,
+#folderHp {
   display: none;
+}
+/* efek gelombang SVG yang berat dimatikan supaya tidak lag */
+#adegan,
+#kotak {
+  filter: none !important;
+}
+.galeriLayar img {
+  will-change: transform, opacity;
 }
 @media (max-width: 800px) {
   nav {
     top: 14px;
     bottom: auto;
   }
+  /* latar: cahaya warna + kotak-kotak halus seperti kanvas desain */
   #home {
     display: flex;
     flex-direction: column;
     justify-content: center;
     min-height: 100svh;
-    padding: 80px 14px 30px;
-    background: #000;
+    padding: 90px 22px 30px;
+    background:
+      linear-gradient(transparent 72%, var(--gelap)),
+      radial-gradient(circle at 0 18%, #3a6cc680, transparent 45%),
+      radial-gradient(circle at 100% 45%, #f9414155, transparent 45%),
+      radial-gradient(circle at 15% 80%, #10855855, transparent 45%),
+      radial-gradient(#ffffff30 1px, transparent 1.5px) 0 0 / 20px 20px,
+      var(--gelap);
   }
   #home::before,
   #home::after {
@@ -862,103 +840,227 @@ nav {
     flex-direction: column;
     align-items: center;
     width: 100%;
-    color: #fff;
+    gap: 34px;
   }
-  .gd {
+  .kanvas {
     position: relative;
-    margin-top: 30px;
-  }
-  .gd-kecil {
-    font-family: "Great Vibes", cursive;
-    font-size: 11vw;
-    line-height: 1.1;
-    animation: hpMasuk 0.9s 0.2s both;
-  }
-  .gd-besar {
-    position: relative;
-    z-index: 1;
-    font: 800 17vw/1.15 Montserrat, "Segoe UI", sans-serif;
-    letter-spacing: -0.03em;
-    white-space: nowrap;
-    animation: hpMasuk 0.9s 0.6s both;
-  }
-  .gd-besar span {
-    color: #3b9cff;
-  }
-  .gd-kotak {
-    position: absolute;
-    right: -2vw;
-    top: 7vw;
-    bottom: -3vw;
-    width: 52%;
-    border: 2px solid #3b9cff;
-    animation: hpKotak 1s 1.2s both;
-  }
-  .gd-pena {
-    position: absolute;
-    width: 20vw;
-    right: 22%;
-    top: -9vw;
-    animation: hpPena 2.4s ease-in-out infinite alternate;
-  }
-  .gd-alat {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 18px 4px;
     width: 100%;
-    margin-top: 12vw;
-    padding-bottom: 14px;
-    border-bottom: 3px solid #3b9cff;
+    max-width: 380px;
+    padding: 24px 6px 22px;
+    border: 1.5px solid #5b9bff;
     text-align: center;
-    font-size: 0.65rem;
+    animation: tajam 0.8s both;
   }
-  .gd-alat div {
-    animation: hpMasuk 0.5s both;
+  .kanvas p {
+    margin: 0;
   }
-  .gd-alat b {
-    display: block;
-    height: 28px;
-    font-size: 1.3rem;
+  .titik {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    background: #fff;
+    border: 2px solid #5b9bff;
   }
-  .gd-alat div:nth-child(1) {
-    animation-delay: 1.5s;
+  .t1 {
+    left: -6px;
+    top: -6px;
   }
-  .gd-alat div:nth-child(2) {
-    animation-delay: 1.6s;
+  .t2 {
+    right: -6px;
+    top: -6px;
   }
-  .gd-alat div:nth-child(3) {
-    animation-delay: 1.7s;
+  .t3 {
+    left: -6px;
+    bottom: -6px;
   }
-  .gd-alat div:nth-child(4) {
-    animation-delay: 1.8s;
+  .t4 {
+    right: -6px;
+    bottom: -6px;
   }
-  .gd-alat div:nth-child(5) {
-    animation-delay: 1.9s;
+  .k-sambut {
+    font: 11.5vw/1.2 "Great Vibes", cursive;
+    color: #fff;
+    animation: tajam 1.2s 0.4s both;
   }
-  .gd-alat div:nth-child(6) {
-    animation-delay: 2.0s;
+  .k-porto,
+  .k-folio {
+    font: 900 18.5vw/1 Montserrat, "Segoe UI", sans-serif;
   }
-  .gd-alat div:nth-child(7) {
-    animation-delay: 2.1s;
+  .k-porto {
+    color: #fff;
+    animation: tajam 1.3s 0.9s both;
   }
-  .gd-alat div:nth-child(8) {
-    animation-delay: 2.2s;
+  .k-folio {
+    background: linear-gradient(90deg, #5b9bff, #f94141, #f7c035, #2fc48a, #5b9bff) 0 0 / 300% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation:
+      tajam 1.3s 1.4s both,
+      warnaJalan 6s linear infinite;
   }
-  .gd-alat div:nth-child(9) {
-    animation-delay: 2.3s;
+  .k-kursor {
+    position: absolute;
+    width: 36px;
+    right: 4px;
+    bottom: -20px;
+    fill: #fff;
+    stroke: #111;
+    animation: kursorGeser 3s 2s ease-in-out infinite alternate both;
   }
-  .gd-alat div:nth-child(10) {
-    animation-delay: 2.4s;
+  .k-label {
+    position: absolute;
+    left: -1px;
+    top: 100%;
+    padding: 3px 10px;
+    background: #5b9bff;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  /* deretan alat desain: muncul satu per satu lalu melayang */
+  .dermaga {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 10px;
+    border-radius: 18px;
+    background: #ffffff12;
+    border: 1px solid #ffffff26;
+  }
+  .dermaga i {
+    display: grid;
+    place-items: center;
+    width: 11vw;
+    max-width: 46px;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: var(--w);
+    animation:
+      alatMuncul 0.5s calc(1.8s + var(--n) * 0.25s) both,
+      alatLayang 1.8s calc(var(--n) * -0.3s) ease-in-out infinite alternate;
+  }
+  .dermaga svg {
+    width: 58%;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   #homeHp small {
-    margin-top: 6vh;
+    margin-top: 3vh;
     opacity: 0.6;
+  }
+
+  /* ===== Kartu folder ===== */
+  body #bento .kartu:not(.musik) {
+    display: none;
+  }
+  #folderHp {
+    display: grid;
+    gap: 34px;
+    width: 88%;
+    max-width: 380px;
+    margin: 0 auto 34px;
+  }
+  .folder {
+    position: relative;
+    height: 210px;
+    cursor: pointer;
+  }
+  .f-belakang {
+    position: absolute;
+    inset: 24px 0 0;
+    border-radius: 22px;
+    background: #2a2f3b;
+  }
+  .f-belakang::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: calc(100% - 4px);
+    width: 48%;
+    height: 28px;
+    border-radius: 16px 16px 0 0;
+    background: #2a2f3b;
+  }
+  .f-kertas {
+    position: absolute;
+    left: calc(8% + var(--n) * 4%);
+    top: calc(14px + var(--n) * 16px);
+    width: 68%;
+    height: 130px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #e8ebf3;
+    transform: rotate(calc(-3deg + var(--n) * 3deg));
+    transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .f-kertas img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .f-depan {
+    position: absolute;
+    inset: auto 0 0;
+    height: 126px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-radius: 6px 22px 22px 22px;
+    border: 1px solid #ffffff30;
+    background: linear-gradient(#3b4150ee, #1b1f29);
+    transform-origin: bottom;
+    transition: transform 0.4s;
+  }
+  .f-depan::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    bottom: 100%;
+    width: 46%;
+    height: 22px;
+    border-radius: 16px 18px 0 0;
+    background: #3b4150ee;
+  }
+  .f-depan b {
+    display: block;
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+  .f-depan button {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: #ffffff1c;
+    color: #fff;
+  }
+  .folder.buka .f-kertas {
+    transform: translate(calc((var(--n) - 1) * 18%), calc(-42px - var(--n) * 6px)) rotate(calc(-12deg + var(--n) * 12deg));
+  }
+  .folder.buka .f-depan {
+    transform: perspective(600px) rotateX(-18deg);
+  }
+
+  /* ===== Galeri: muncul satu per satu ===== */
+  body .galeriLayar {
+    perspective: 900px;
+  }
+  body .galeriLayar img:not(.tampil) {
+    opacity: 0;
+  }
+  body .galeriLayar img.tampil {
+    animation: fotoMasuk 0.8s cubic-bezier(0.25, 1.3, 0.5, 1) both;
   }
 
   /* ===== About versi HP ===== */
   #about {
     padding: 90px 24px 50px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='2'%3E%3Cpath d='M-10 60C70 20 90 120 170 90S260 0 330 40 380 110 410 60M-10 110C60 80 100 170 190 140S270 60 340 90 390 150 410 120M40 220C90 170 180 200 170 260S60 330 40 290 10 250 40 220M70 235C110 205 150 220 140 255S80 300 68 278 50 252 70 235M220 250C260 190 370 200 360 270S270 350 230 320 200 280 220 250M250 260C285 225 335 235 330 275S280 320 255 300 235 278 250 260M-10 370C90 330 120 400 220 380S350 340 410 380'/%3E%3C/svg%3E");
+    background:
+      linear-gradient(var(--gelap), #16192000 180px, #16192000 calc(100% - 180px), var(--gelap)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='2'%3E%3Cpath d='M-10 60C70 20 90 120 170 90S260 0 330 40 380 110 410 60M-10 110C60 80 100 170 190 140S270 60 340 90 390 150 410 120M40 220C90 170 180 200 170 260S60 330 40 290 10 250 40 220M70 235C110 205 150 220 140 255S80 300 68 278 50 252 70 235M220 250C260 190 370 200 360 270S270 350 230 320 200 280 220 250M250 260C285 225 335 235 330 275S280 320 255 300 235 278 250 260M-10 370C90 330 120 400 220 380S350 340 410 380'/%3E%3C/svg%3E");
   }
   #about .profil {
     display: flex;
@@ -1011,7 +1113,9 @@ nav {
 
   /* ===== PORTOFOLIO versi HP ===== */
   #zoom {
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='2'%3E%3Cpath d='M-10 60C70 20 90 120 170 90S260 0 330 40 380 110 410 60M-10 110C60 80 100 170 190 140S270 60 340 90 390 150 410 120M40 220C90 170 180 200 170 260S60 330 40 290 10 250 40 220M70 235C110 205 150 220 140 255S80 300 68 278 50 252 70 235M220 250C260 190 370 200 360 270S270 350 230 320 200 280 220 250M250 260C285 225 335 235 330 275S280 320 255 300 235 278 250 260M-10 370C90 330 120 400 220 380S350 340 410 380'/%3E%3C/svg%3E");
+    background:
+      linear-gradient(var(--gelap), #16192000 180px, #16192000 calc(100% - 180px), var(--gelap)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='2'%3E%3Cpath d='M-10 60C70 20 90 120 170 90S260 0 330 40 380 110 410 60M-10 110C60 80 100 170 190 140S270 60 340 90 390 150 410 120M40 220C90 170 180 200 170 260S60 330 40 290 10 250 40 220M70 235C110 205 150 220 140 255S80 300 68 278 50 252 70 235M220 250C260 190 370 200 360 270S270 350 230 320 200 280 220 250M250 260C285 225 335 235 330 275S280 320 255 300 235 278 250 260M-10 370C90 330 120 400 220 380S350 340 410 380'/%3E%3C/svg%3E");
   }
   #judul {
     font-size: 14.2vw;
@@ -1037,5 +1141,51 @@ nav {
   to {
     translate: 6px -10px;
     rotate: -12deg;
+  }
+}
+
+@keyframes tajam {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+  }
+}
+@keyframes penaGoyang {
+  to {
+    transform: translate(4px, -6px) rotate(-10deg);
+  }
+}
+@keyframes alatMuncul {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+@keyframes alatLayang {
+  to {
+    translate: 0 -8px;
+  }
+}
+@keyframes fotoMasuk {
+  from {
+    opacity: 0;
+    transform: translateY(90px) rotateY(75deg) scale(0.6);
+  }
+}
+
+@keyframes warnaJalan {
+  to {
+    background-position: 150% 0;
+  }
+}
+@keyframes kursorGeser {
+  to {
+    translate: -46px -26px;
+  }
+}
+/* jarak folder dari tombol */
+@media (max-width: 800px) {
+  body #folderHp {
+    margin-top: 72px;
   }
 }
